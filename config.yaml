@@ -1,0 +1,169 @@
+# Non-secret runtime configuration. Credentials belong in .env.
+app:
+  base_dir: .
+  logs_dir: logs
+  log_level: INFO
+  log_file_level: INFO
+  log_rotation: 5 MB
+telegram:
+  admin_id: 0
+  caption_limit: 1024
+rss:
+  polling_interval: 300
+  max_polling_interval: 3600
+  backoff_multiplier: 1.5
+  hubs:
+    urls:
+    - https://rsshub.cups.moe
+    - https://rsshub.rssforever.com
+    - https://hub.slarker.me
+    - https://rsshub.pseudoyu.com
+    - https://rsshub.rss.tips
+    - https://rsshub.ktachibana.party
+    - https://rss.owo.nz
+    - https://rss.wudifeixue.com
+    - https://rss.littlebaby.life/rsshub
+    - https://rsshub.henry.wang
+    - https://holoxx.f5.si
+    - https://rsshub.umzzz.com
+    - https://rsshub.isrss.com
+    - https://rsshub.email-once.com
+    - https://rss.datuan.dev
+    - https://rss.4040940.xyz
+    - https://rss.spriple.org
+  twitter:
+    route_params: ''
+    query_params: limit=50
+  exclusion:
+    duration: 21600
+    threshold: 3
+database:
+  url: sqlite+aiosqlite:///./news_aggregator.db
+models:
+  local_files_only: true
+vector_store:
+  persist_dir: ./chroma_db
+  collection_name: messages_bge_m3_clean_v2
+  embeddings:
+    enabled: true
+    model: BAAI/bge-m3
+    revision: 5617a9f61b028005a4858fdac845db406aefb181
+    dimension: 1024
+ad_detection:
+  spam_threshold: 0.6
+  training:
+    models_dir: ./models
+    model_version: ruroberta_v2
+    batch_size: 8
+    epochs: 6
+    learning_rate: 2.0e-05
+    min_samples: 100
+    min_text_len: 30
+    uncertain_low: 0.3
+    uncertain_high: 0.7
+    target_recall: 0.75
+    max_precision_drop: 0.07
+  admin_buttons:
+    uncertainty_min: 0.0
+    uncertainty_max: 1.0
+    random_check_probability: 0.1
+  blocking:
+    threshold: 0.95
+    source: ml
+  ml:
+    enabled: true
+    model_name: ./models/ruroberta_v2
+  scorer:
+    weights:
+      keywords: 0.25
+      links: 0.2
+      emoji_ratio: 0.1
+      caps_ratio: 0.3
+      w1: 0.0
+      w2: 1.0
+      length_penalty: 0.2
+    boosts:
+      cta_link: 0.15
+      hard_signal_min_score: 0.85
+    length:
+      min: 500
+      max: 3000
+    pattern_weights:
+      emoji_spam: 0.2
+      url: 0.2
+      mention: 0.2
+      telegram_link: 0.2
+      discount_pattern: 0.3
+      cta_pattern: 0.3
+      price_pattern: 0.3
+      bank_pattern: 0.7
+      giveaway_pattern: 0.3
+      retail_pattern: 0.3
+meme_detection:
+  threshold: 0.6
+  keywords:
+  - pov
+  - mood
+  - жиза
+  - 'я:'
+  - типичный
+  - 'когда '
+  - когда ты
+  - то чувство
+  weights:
+    has_image: 0.25
+    very_short_text: 0.25
+    short_text: 0.1
+    no_links: 0.2
+    high_emoji: 0.1
+    no_punctuation: 0.05
+    channel_context: 0.1
+    few_tokens: 0.15
+  boosts:
+    keywords: 0.25
+    album: 0.2
+content:
+  min_text_length: 2
+  non_russian_filter_min_length: 180
+  longread_threshold: 1000
+recommendations:
+  min_preference_length: 180
+  similarity_threshold: 0.5
+  max_user_vectors: 50
+  interest:
+    max_user_avoidances: 30
+    positive_top_k: 3
+    negative_top_k: 2
+    negative_penalty_weight: 1.0
+    avoidance_duplicate_threshold: 0.95
+    preference_duplicate_threshold: 0.95
+    negative_warning_threshold: 0.6
+delivery:
+  rich_message_mode: 'on'
+  notification_delay: 1.0
+  flood_control_buffer: 5
+  diagnostics:
+    enabled: true
+    show:
+      ad_score: false
+      meme_score: false
+      ml_ad_probability: true
+      content_type: false
+      match: true
+      duplicate: true
+      scoring_reasons: false
+  ui:
+    original_link: true
+    media_status: true
+commands:
+  analyze:
+    scoring_reasons: false
+media:
+  max_photo_size_mb: 5.0
+  save_to_db: false
+  overlay_font_size: 48
+  overlay_y_offset: 100
+duplicates:
+  enabled: false
+  threshold: 0.8
+  lookback_days: 4
